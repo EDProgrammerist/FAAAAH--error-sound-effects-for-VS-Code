@@ -1,0 +1,75 @@
+{
+  "name": "faaaah",
+  "displayName": "FAAAAH! - Error Sound Effects",
+  "description": "Plays a custom sound effect when your code has errors or tests fail. Bundled sound included \u2014 works out of the box!",
+  "version": "1.3.0",
+  "publisher": "EDProgrammerist",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "faaaah.test",
+        "title": "FAAAAH: Test the Sound"
+      },
+      {
+        "command": "faaaah.toggle",
+        "title": "FAAAAH: Toggle Sound On/Off"
+      },
+      {
+        "command": "faaaah.browse",
+        "title": "FAAAAH: Choose Custom Sound File..."
+      },
+      {
+        "command": "faaaah.diagnose",
+        "title": "FAAAAH: Diagnose (why no sound?)"
+      }
+    ],
+    "configuration": {
+      "title": "FAAAAH",
+      "properties": {
+        "faaaah.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable FAAAAH sounds."
+        },
+        "faaaah.volume": {
+          "type": "number",
+          "default": 0.8,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Volume (0.0\u20131.0). Only applies to built-in."
+        },
+        "faaaah.customSoundPath": {
+          "type": "string",
+          "default": "",
+          "description": "Full path to a custom MP3 or WAV file."
+        },
+        "faaaah.triggerOnErrors": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound when code errors appear."
+        },
+        "faaaah.triggerOnTestFailures": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound when tests fail."
+        },
+        "faaaah.cooldownMs": {
+          "type": "number",
+          "default": 3500,
+          "description": "Minimum milliseconds between sounds."
+        }
+      }
+    }
+  }
+}
